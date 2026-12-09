@@ -4,7 +4,12 @@ on:
   push:
     branches: [main]
     paths:
-      - "nativecompose-ai-bridge-guru-layout-fixed.zip"
+      - "app/**"
+      - "gradle/**"
+      - "gradlew"
+      - "*.gradle"
+      - "*.gradle.kts"
+      - "gradle.properties"
       - ".github/workflows/build-apk.yml"
   workflow_dispatch:
 
@@ -18,13 +23,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Extract Android project archive
+      - name: Verify Android project
         run: |
-          test -f nativecompose-ai-bridge-guru-layout-fixed.zip
-          mkdir -p /tmp/yahida-project
-          unzip -q nativecompose-ai-bridge-guru-layout-fixed.zip -d /tmp/yahida-project
-          cp -a /tmp/yahida-project/. .
-          rm -f nativecompose-ai-bridge-guru-layout-fixed.zip
           test -f gradlew
           test -f app/build.gradle.kts
 
